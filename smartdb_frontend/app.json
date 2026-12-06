@@ -2,12 +2,25 @@
   "expo": {
     "name": "smartdb_frontend",
     "slug": "smartdb_frontend",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/smartDBLogoClear.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-font"
+    ],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nyheang.smartdb-frontend"
     },
     "android": {
       "adaptiveIcon": {

@@ -12,14 +12,50 @@ export const AppCtx = createContext<Ctx>(null as unknown as Ctx);
 export const useApp = () => useContext(AppCtx);
 
 /* ───────── Text (picks DM Sans / Noto Sans Khmer per weight) ───────── */
-const WEIGHT = { 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold" } as const;
-export function Txt({ w = 400, style, ...rest }: TextProps & { w?: 400 | 500 | 600 | 700 }) {
+const WEIGHT = {
+  400: "Regular",
+  500: "Medium",
+  600: "SemiBold",
+  700: "Bold",
+} as const;
+
+export function Txt({
+  w = 400,
+  style,
+  ...rest
+}: TextProps & { w?: 400 | 500 | 600 | 700 }) {
   const { language } = useApp();
-  const family = `${language === "kh" ? "NotoSansKhmer" : "DMSans"}_${w}${WEIGHT[w]}`;
+
+  const isKhmer = language === "kh";
+
+  const family = `${
+    isKhmer ? "NotoSansKhmer" : "DMSans"
+  }_${w}${WEIGHT[w]}`;
+
   const flat = StyleSheet.flatten(style) || {};
-  const lineHeight = language === "kh" && flat.fontSize && !flat.lineHeight ? Math.round(flat.fontSize * 1.5) : undefined;
-  return <Text {...rest} style={[{ fontFamily: family, color: colors.navy }, style, lineHeight ? { lineHeight } : null]} />;
+
+  const fontSize = flat.fontSize ?? 14;
+
+  return (
+    <Text
+      {...rest}
+      style={[
+        { fontFamily: family, color: colors.navy },
+        style,
+        isKhmer
+          ? {
+              letterSpacing: 0,
+              lineHeight: Math.max(
+                flat.lineHeight ?? 0,
+                Math.ceil(fontSize * 1.6)
+              ),
+            }
+          : null,
+      ]}
+    />
+  );
 }
+
 
 /* ───────── Icons (same paths as the web prototype) ───────── */
 export function Icon({ name, size = 20, color = colors.navy }: { name: IconName; size?: number; color?: string }) {

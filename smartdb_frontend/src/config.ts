@@ -8,7 +8,7 @@ export const API_URL = "http://localhost:3000";
 export const APP_KEY = process.env.APP_API_KEY;
 
 // How often the app asks the backend for fresh data
-export const POLL_MS = 5000;
+
 
 // Same safety limits as the backend's config/thresholds.ts. Keep them in sync: the app only uses them to colour the cards.
 export const LIMITS = {
